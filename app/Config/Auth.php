@@ -73,14 +73,14 @@ class Auth extends ShieldAuth
      * If you need more flexibility you can override the `getUrl()` method
      * to apply any logic you may need.
      */
-    public array $redirects = [
-        'register'          => '/',
-        'login'             => 'admin',
-        'logout'            => 'login',
-        //'force_reset'       => '/',
-        //'permission_denied' => '/',
-        //'group_denied'      => '/',
-    ];
+   public array $redirects = [
+    'register'          => '/',
+    'login'             => 'admin',
+    'logout'            => 'login',
+    'force_reset'       => '/',
+    'permission_denied' => '/',
+    'group_denied'      => '/',
+];
 
     /**
      * --------------------------------------------------------------------

@@ -1,25 +1,42 @@
+
 <?php
 
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'Home::index');
-$routes->get('/home','ConteudoController: :index');
-$routes->get('/contato','ConteudoController: :contato');
 
-//Listagem, formulario de edição e atualização
-$routes->get('conteudos', 'ConteudoController::listar');
-$routes->get('conteudos/editar/(:num)', 'ConteudoController::editar/$1');
-$routes->post('conteudos/atualizar/(:num)','ConteudoController::atualizar/$1');
+// Páginas públicas
+$routes->get('/', 'ConteudoController::index');
+$routes->get('home', 'ConteudoController::index');
+$routes->get('contato', 'ConteudoController::contato');
 
+// Login e cadastro do Shield
 service('auth')->routes($routes);
 
-// Painel: exige login e grupo admin
+// Apenas administradores podem gerenciar conteúdos
+$routes->group('', [
+    'filter' => ['session', 'group:admin']
+], static function ($routes) {
+
+    $routes->get('conteudos', 'ConteudoController::listar');
+
+    $routes->get(
+        'conteudos/editar/(:num)',
+        'ConteudoController::editar/$1'
+    );
+
+    $routes->post(
+        'conteudos/atualizar/(:num)',
+        'ConteudoController::atualizar/$1'
+    );
+});
+
+// Painel administrativo
 $routes->get('admin', 'Admin\Painel::index', [
     'filter' => ['session', 'group:admin'],
 ]);
 
-// Logout: aceita apenas usuários autenticados
+// Logout
 $routes->post('admin/sair', 'Admin\Painel::logout', [
     'filter' => 'session',
 ]);
