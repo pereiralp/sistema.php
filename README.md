@@ -1,69 +1,208 @@
-# CodeIgniter 4 Application Starter
+# 📚 Sistema Web com CodeIgniter 4
 
-## What is CodeIgniter?
+Repositório desenvolvido durante a disciplina **ADS209 – Desenvolvimento Web II**, do curso de Análise e Desenvolvimento de Sistemas.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+O projeto tem como objetivo aplicar os conhecimentos adquiridos durante as aulas, utilizando o framework CodeIgniter 4 para desenvolver uma aplicação web com integração ao banco de dados, autenticação de usuários, controle de permissões e gerenciamento de conteúdos.
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+> O CodeIgniter 4 não é de minha autoria. Este repositório contém o framework com as implementações e modificações realizadas durante as atividades da disciplina.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## 🛠️ Tecnologias utilizadas
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+- PHP 8.2+
+- CodeIgniter 4
+- CodeIgniter Shield
+- Composer
+- MySQL
+- phpMyAdmin
+- HTML5 e CSS3
+- Git e GitHub
 
-## Installation & updates
+## 📖 Conteúdos estudados
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+| Etapa | Conteúdo |
+|-------|----------|
+| 01 | Introdução e configuração do CodeIgniter 4 |
+| 02 | Arquitetura MVC |
+| 03 | Criação de Models e integração com o banco de dados |
+| 04 | Exibição de conteúdos dinâmicos |
+| 05 | Estilização das páginas com CSS |
+| 06 | Desenvolvimento do menu de navegação |
+| 07 | Autenticação com CodeIgniter Shield |
+| 08 | Cadastro e login de usuários |
+| 09 | Controle de acesso e permissões |
+| 10 | Desenvolvimento do painel administrativo |
+| 11 | Listagem e edição de conteúdos |
+| 12 | Melhorias na interface do sistema |
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+## ⚙️ Funcionalidades
 
-## Setup
+- [x] Página inicial
+- [x] Página de contato
+- [x] Menu de navegação
+- [x] Integração com banco de dados MySQL
+- [x] Cadastro de usuários
+- [x] Login e logout
+- [x] Painel administrativo
+- [x] Controle de acesso por permissões
+- [x] Listagem de conteúdos
+- [x] Edição e atualização de conteúdos
+- [x] Validação de formulários
+- [x] Proteção CSRF
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## 🧩 O que aprendi
 
-## Important Change with index.php
+Durante o desenvolvimento deste projeto, pude colocar em prática diversos conceitos importantes para o desenvolvimento web:
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+- Compreender a estrutura e o funcionamento do CodeIgniter 4.
+- Trabalhar com o padrão MVC (Model, View e Controller).
+- Criar Models para acessar e manipular informações do banco de dados.
+- Desenvolver páginas com conteúdos dinâmicos.
+- Criar interfaces utilizando HTML e CSS.
+- Implementar sistemas de autenticação de usuários.
+- Gerenciar sessões e permissões de acesso.
+- Desenvolver uma área administrativa.
+- Trabalhar com rotas, filtros e validações.
+- Utilizar Git e GitHub para versionamento de código.
+- Trabalhar com um ambiente de desenvolvimento remoto via SSH.
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+## 🔐 Autenticação e controle de acesso
 
-**Please** read the user guide for a better explanation of how CI4 works!
+O sistema utiliza o CodeIgniter Shield para gerenciar a autenticação e as permissões dos usuários.
 
-## Repository Management
+| Tipo de usuário | Permissões |
+|-----------------|------------|
+| Visitante | Acessar páginas públicas, realizar cadastro e login |
+| Usuário comum | Acessar o sistema e encerrar sua sessão |
+| Administrador | Acessar o painel administrativo, listar e editar conteúdos |
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+As rotas administrativas são protegidas por filtros de autenticação e verificação de grupo.
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+## 📂 Estrutura do projeto
 
-## Server Requirements
+```
+sistema.php/
+├── app/
+│   ├── Config/
+│   ├── Controllers/
+│   │   ├── Admin/
+│   │   │   └── Painel.php
+│   │   ├── BaseController.php
+│   │   └── ConteudoController.php
+│   ├── Database/
+│   │   ├── Migrations/
+│   │   └── Seeds/
+│   │       └── PromoverAdministrador.php
+│   ├── Filters/
+│   ├── Helpers/
+│   ├── Models/
+│   │   └── ConteudoModel.php
+│   └── Views/
+│       ├── admin/
+│       ├── conteudo/
+│       ├── layout/
+│       ├── home.php
+│       └── contato.php
+├── public/
+│   ├── assets/
+│   │   └── css/
+│   │       └── estilo.css
+│   └── index.php
+├── tests/
+├── writable/
+├── composer.json
+├── composer.lock
+├── LICENSE
+├── README.md
+└── spark
+```
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+## 🖥️ Ambiente de desenvolvimento
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+O projeto foi desenvolvido no ambiente remoto
+disponibilizado pelo professor da disciplina, utilizando:
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+- Visual Studio Code
+- Acesso remoto via SSH
+- Servidor PHP
+- Banco de dados MySQL
+- phpMyAdmin
+- Terminal de comandos
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+## 🚀 Como executar o projeto
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+Os passos abaixo são uma referência para execução
+em outro ambiente.
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/pereiralp/sistema.php.git
+cd sistema.php
+```
+
+### 2. Instale as dependências
+
+```bash
+composer install
+```
+
+### 3. Configure o banco de dados
+
+Crie um arquivo `.env` e configure os dados de conexão
+com o MySQL.
+
+### 4. Execute as migrations
+
+```bash
+php spark migrate --all
+```
+
+A tabela `Conteudo` e seus registros iniciais precisam
+ser configurados separadamente, pois o repositório
+não possui uma migration própria para essa tabela.
+
+### 5. Inicie o servidor
+
+```bash
+php spark serve
+```
+
+Acesse pelo navegador:
+
+http://localhost:8080
+
+> A pasta `vendor/` é criada automaticamente pelo
+> Composer durante a instalação das dependências.
+> A instalação local não foi validada nesta documentação.
+
+## 🎯 Objetivo acadêmico
+
+Este projeto foi desenvolvido com finalidade acadêmica,
+buscando consolidar os conhecimentos adquiridos durante
+a disciplina de Desenvolvimento Web II e aprimorar minhas
+habilidades no desenvolvimento de aplicações web.
+
+O desenvolvimento contribuiu para minha evolução na
+programação backend, organização de código, integração
+com bancos de dados e implementação de funcionalidades
+voltadas à segurança e ao gerenciamento de usuários.
+
+## 📜 Licença e créditos
+
+- Framework: [CodeIgniter 4](https://codeigniter.com/).
+- Autenticação: [CodeIgniter Shield](https://github.com/codeigniter4/shield).
+- Licença: [MIT](LICENSE).
+- Projeto baseado nos materiais e atividades da disciplina
+  ADS209 – Desenvolvimento Web II.
+
+## 👤 Autor
+
+**Filipe Pereira dos Santos**
+
+Estudante de Análise e Desenvolvimento de Sistemas.
+
+- GitHub: [@pereiralp](https://github.com/pereiralp)
+
+---
+
+📚 Projeto desenvolvido para fins acadêmicos.
